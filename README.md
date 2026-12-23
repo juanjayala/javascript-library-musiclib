@@ -24,7 +24,7 @@ https://user-images.githubusercontent.com/60584205/209580248-e744273a-28c0-4be2-
 ### - insertPlaylist
 A playlist is simply made up of a list of _**Song objects**_ (see more in the Documentation section). 
 
-![image](https://user-images.githubusercontent.com/60584205/209580841-8c4145ac-cae3-4b6c-b516-6bf240558ff5.png)
+<img width="1098" height="905" alt="image" src="https://github.com/user-attachments/assets/086dbd50-ea1b-4816-ae8f-1e18230f2e1a" />
 
 
 
