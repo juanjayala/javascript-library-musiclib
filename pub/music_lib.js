@@ -103,41 +103,36 @@
 
     // Make albums have a pop up box
     function _albumPopUp(album, img_classes){
-        // get values from js object
-        const currImg = document.createElement('img')
-        currImg.src = album.image_path
-    
-        for (let i = 0; i < img_classes.length; i++){
-            currImg.classList.add(img_classes[i])
+        function el(tag, className, text){
+            const node = document.createElement(tag)
+            if (className) node.className = className
+            if (text !== undefined) node.textContent = text
+            return node
         }
-    
-        // pop up span
-        const popUpSpan = document.createElement("SPAN")
-        popUpSpan.className = "popUp"
-        popUpSpan.appendChild(currImg)
-    
-        // album info pop box
-        const albumInfoBox = document.createElement('div')
-        albumInfoBox.className = "albumInfoBox"
-        popUpSpan.appendChild(albumInfoBox)
-    
-        // add info to album info
-        let albumInfo =
-        `<b>Name:</b> ${album.name}<br>
-        <b>Artist:</b> ${album.artist}<br>
-        <b>Genre:</b> ${album.genre}<br>
-        <b>Year:</b> ${album.year}<br>`
-    
-        let tracklist = `<b>Tracklist:</b><br>`
-        for (let i = 0; i < album.tracklist.length; i++){
-            tracklist += `${i+1}. ${album.tracklist[i]} <br>`
-        }
-    
-        albumInfo += tracklist 
-    
-        albumInfoBox.innerHTML = albumInfo
-    
-        return popUpSpan
+
+        const cover = el('img')
+        cover.src = album.image_path
+        cover.alt = `${album.name} by ${album.artist}`
+        img_classes.forEach(c => cover.classList.add(c))
+
+        // the cover must stay the first child: drag and drop checks for it
+        const popUp = el('span', 'popUp albumPopUp')
+        const card = el('div', 'albumInfoBox')
+
+        const header = el('div', 'albumHeader')
+        header.append(
+            el('div', 'albumName', album.name),
+            el('div', '', album.artist),
+            el('div', 'albumMeta', `${album.genre}, ${album.year}`)
+        )
+
+        const listClass = album.tracklist.length > 10 ? 'albumTracks twoColumns' : 'albumTracks'
+        const tracks = el('ol', listClass)
+        album.tracklist.forEach(song => tracks.appendChild(el('li', '', song)))
+
+        card.append(header, tracks)
+        popUp.append(cover, card)
+        return popUp
     }
 
     // -- end of private functions --
