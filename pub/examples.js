@@ -288,8 +288,8 @@ const albumsArr = [happierteAlbum, jubileeAlbum, solarpAlbum,
 mlib.insertDraggingBox("draggingBox", "Rank your favourite 2021 albums", albumsArr, "aquamarine")
 
 // playlist - current hits
-const currentHitsSongs = [asitwasSong, heatwavesSong, industrybbSong, bigenergySong, womanSong,
-                        thatswiwSong, good4uSong,levitatingSong, kissmemoreSong, happierteSong, needtoknowSong, traitorSong, 
+const currentHitsSongs = [asitwasSong, heatwavesSong, bigenergySong, womanSong,
+                        good4uSong,levitatingSong, kissmemoreSong, happierteSong, needtoknowSong, traitorSong, 
                         dontstartnSong, driverslicenseSong]
 
 mlib.insertPlaylist("currentHitsPlaylist", "Current Hits", "images/current_hits_img.jpg", currentHitsSongs, "#3F77C2")
