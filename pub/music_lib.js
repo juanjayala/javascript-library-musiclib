@@ -153,16 +153,16 @@
             artistImg.className = "artistImg"
             header.appendChild(artistImg)
 
+            const artistInfo = document.createElement('div')
+            artistInfo.className = "artistInfo"
+
             if (name) {
                 const artistName = document.createElement('div')
                 artistName.className = "artistName"
                 artistName.textContent = name
-                header.appendChild(artistName)
+                artistInfo.appendChild(artistName)
             }
-
-            const artistInfo = document.createElement('div')
-            artistInfo.className = "artistInfo"
-            artistInfo.textContent = bio || ""
+            artistInfo.append(bio || "")
 
             infoBox.append(header, artistInfo)
             popUp.appendChild(infoBox)
