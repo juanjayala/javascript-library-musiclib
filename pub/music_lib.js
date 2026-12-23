@@ -66,14 +66,10 @@
             const notDraggingElements = [...not_dragging]
             return notDraggingElements.reduce((closest, child) => {
                 const box = child.getBoundingClientRect()
-                // console.log(box)
                 const offset = (y - box.top - box.height / 2) + (x - box.left - box.width / 2)
-                // const offset = (y - box.top - box.height / 2) + (x - box.right - box.width / 2)
                 console.log(offset)
-                // const offset = y - box.top - box.height / 2
 
                 if (offset < 0 && offset > closest.offset) {
-                // if (offset > closest.offset) {
                     return { offset: offset, element: child }
                 } 
                 else {
@@ -140,42 +136,36 @@
     MusicLib.prototype = {
 
         makeInfoBox: function(infoBoxObj) {
-            // get values from js object
-            const selector = infoBoxObj.selector
-            const image_path = infoBoxObj.image_path
-            const bio = infoBoxObj.bio
-    
+            const { selector, name, image_path, bio } = infoBoxObj
+
             const popUp = document.getElementById(selector)
-            popUp.classList.add("popUp")
-            // popUp.className = "popUp"
-    
-            // create infoBox div
+            popUp.classList.add("popUp", "artistPopUp")
+
             const infoBox = document.createElement('div')
             infoBox.className = "infoBox"
-            popUp.appendChild(infoBox)
-    
-            // create image container div + img
-            const imgContainer = document.createElement('div')
-            imgContainer.className = "artistImgContainer"
-            
+
+            const header = document.createElement('div')
+            header.className = "artistImgContainer"
+
             const artistImg = document.createElement('img')
             artistImg.src = image_path
+            artistImg.alt = name || ""
             artistImg.className = "artistImg"
-            imgContainer.appendChild(artistImg)
-    
-            infoBox.appendChild(imgContainer)
-    
-            // artist info
+            header.appendChild(artistImg)
+
+            if (name) {
+                const artistName = document.createElement('div')
+                artistName.className = "artistName"
+                artistName.textContent = name
+                header.appendChild(artistName)
+            }
+
             const artistInfo = document.createElement('div')
             artistInfo.className = "artistInfo"
-    
-            infoBox.appendChild(artistInfo)
-            
-            // bio
-            if (bio) {
-                artistInfo.append(bio)
-            }
-            
+            artistInfo.textContent = bio || ""
+
+            infoBox.append(header, artistInfo)
+            popUp.appendChild(infoBox)
         },
     
         insertDraggingBox: function(selector, title, albums, backgroundColor) {
