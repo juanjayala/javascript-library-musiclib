@@ -1,117 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicLib: interactive music features for your site</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="music_lib.css">
+  <style>
+    :root { --ink:#17143a; --pink:#ff1d58; --blue:#0049b7; --cyan:#00ddff; }
+    body { margin:0; color:var(--ink); background:#fff; font:18px/1.6 Roboto, sans-serif; }
+    .wrap { max-width:1080px; margin:auto; padding:56px 24px; }
+    h1, h2 { font-family:'Bricolage Grotesque', sans-serif; line-height:1.05; text-align:left; margin:0 0 16px; }
+    h1 { font-size:clamp(3rem, 9vw, 6.5rem); }
+    h2 { font-size:2.2rem; }
+    header { background:var(--pink); }
+    header p { max-width:34em; font-size:1.25rem; }
+    a { color:inherit; }
+    .btn { display:inline-block; background:var(--ink); color:#fff; padding:12px 22px; margin-right:16px; text-decoration:none; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .shelf { display:flex; flex-wrap:wrap; gap:16px; margin-top:40px; }
+    .shelf .staff-picks-img { width:200px; height:200px; object-fit:cover; display:block; box-shadow:8px 8px 0 var(--ink); }
+    .popUp b { border-bottom:3px solid var(--cyan); cursor:help; }
+    .infoBox, .albumInfoBox { z-index:20; font:16px/1.5 Roboto, sans-serif; }
+    .infoBox { width:min(360px, 80vw); }
+    .artistInfo { float:none; padding:8px; }
+    .rank { background:aquamarine; }
+    #draggingBox { padding:8px; }
+    .dragContainerTitle { display:none; }
+    .dragImg { object-fit:cover; }
+    .scroll { overflow-x:auto; }
+    .playlist-table { min-width:720px; width:100%; color:#fff; box-shadow:none; border:0; }
+    .playlist-table thead img { width:140px; height:140px; }
+    .playlist-table .playlist-title { font-size:2.5rem; top:45px; }
+    pre { background:var(--ink); color:#fff; padding:20px; overflow-x:auto; font-size:15px; }
+  </style>
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script defer src="music_lib.js"></script>
+  <script defer src="examples.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>MusicLib</h1>
+      <p>Put album pop-ups, artist bios, drag-and-drop rankings and playlists on your site with a few lines of JavaScript.</p>
+      <a class="btn" href="#start">Get started</a> <a href="documentation.html">Read the documentation</a>
+      <p>Hover over a cover to see its tracklist.</p>
+      <div class="shelf">
+        <span id="future-nostalgia"></span><span id="silk-sonic"></span><span id="born-to-die"></span><span id="dirty-computer"></span>
+      </div>
+    </div>
+  </header>
 
-    <title>MusicLib</title>
+  <main>
+    <section class="wrap">
+      <h2>Artist bios, right in your text</h2>
+      <p>New this year: <span id="mitskiPopUp"><b>Mitski’s</b></span> <i>Laurel Hell</i>, <span id="fkatwigsPopUp"><b>FKA twigs’</b></span> <i>Caprisongs</i> and <span id="theweekndPopUp"><b>The Weeknd’s</b></span> <i>Dawn FM</i>. Hover over a name to meet the artist.</p>
+    </section>
 
-    <link rel="stylesheet" type="text/css" href="music_lib.css" />
+    <section class="rank">
+      <div class="wrap">
+        <h2>Rank your favourite 2021 albums</h2>
+        <p>Drag the covers into your order.</p>
+        <div id="draggingBox"></div>
+      </div>
+    </section>
 
-    <!-- load jquery -->
-    <script
-      defer
-      src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"      
-    ></script>
+    <section class="wrap">
+      <h2>Playlists from a list of songs</h2>
+      <p>Hover over a track number to see the play button.</p>
+      <div class="scroll"><div id="currentHitsPlaylist"></div></div>
+    </section>
 
-    <!-- load our library code -->
-    <script defer type="text/javascript" src="music_lib.js"></script>
-
-    <!-- Font -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
-    </style>
-    <!-- play button -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" 
-    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" 
-    crossorigin="anonymous" 
-    referrerpolicy="no-referrer" />
-
-    <!-- load example js that used our library code -->
-    <script defer type="text/javascript" src="examples.js"></script>
-    </head>
-
-    <body>
-        <h1 class="lib-title">MusicLib</h1>
-        <h2 class="lib-sub">Create interactive music-related features</h2>
-        <h3 class="lib-sub-sub"> <a href="documentation.html">Link to documentation</a></h3>
-        <br>
-        <h3 class="lib-sub-sub">-----Example Webpage-----</h3>
-
-        <h1>Music Blog</h1>
-        <h2>2022 In Music So Far</h2>
-        <h3 >[Hover over bold words]</h3>
-        Multiple artists have released long awaited albums such as 
-        <span id="mitskiPopUp"><b>Mitski's</b></span> 'Laurel Hell', 
-        <span id="fkatwigsPopUp"><b>FKA twigs'</b></span> 'Caprisongs', 
-        and <span id="theweekndPopUp"><b>The Weeknd's</b></span> 'Dawn FM'.
-        <br>
-        <br>
-        <h2>Staff Picks</h2>
-        <h3 >[Hover over albums]</h3>
-        For March, our staff picks include:
-        <div class="staff-picks">
-            <span id="dirty-computer"></span>
-            <span id ="future-nostalgia"></span>
-            <span id="born-to-die"></span>
-            <span id ="silk-sonic"></span>
-        </div>
-        
-        <h2>Looking Back At 2021</h2>
-        <h3 >[Hover over albums + Drag albums around]</h3>
-        <div id ="draggingBox"></div>
-
-        <br>
-
-        <h2>Current Hits Playlist</h2>
-        <h3 >[Hover over the numbers on left side to see play button]</h3>
-        <div id="currentHitsPlaylist"></div>
-
-        <!-- <span class="popUp">
-            <img src="images/clai_sling.jpg">
-            <div class="albumInfoBox">
-
-            </div>
-        </span> -->
-        <!-- <h2>Playlist</h2>
-        <div>
-            <table class="playlist-table" style="background-color: #3F77C2;">
-                <thead>
-                    <tr>
-                        <td colspan="5">
-                            <img src="images/current_hits_img.jpg"> 
-                            <span class="playlist-title">Current Hits</span>
-                        </td>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr class="header">
-                        <td class="number-header">#</td>
-                        <td>Name</td>
-                        <td>Album</td>
-                        <td>Artist</td>
-                        <td>Length</td>
-                    </tr>
-
-                    <tr>
-                        <td class="play-button">
-                            <span class="num">1</span>
-                            <i class="fas fa-play"></i>
-                        </td>
-                        <td>
-                            <img src="images/clai_sling.jpg">
-                            <span class="song-name">Kicks</span>
-                        </td>
-                        <td>LP1</td>
-                        <td>FKA twigs</td>
-                        <td>5:25</td>
-                    </tr>
-                </tbody>
-            </table> -->
-              <!-- <div class="play-container">
-                <i class="fas fa-play"></i>
-            </div>  -->
-        <!-- </div> -->
-    </body>
+    <section class="wrap" id="start">
+      <h2>Get started</h2>
+      <p>Load the stylesheet, then jQuery, then the library.</p>
+<pre><code>&lt;link rel="stylesheet" href="music_lib.css"&gt;
+&lt;script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script defer src="music_lib.js"&gt;&lt;/script&gt;</code></pre>
+      <p>Create an album and show it in the element of your choice.</p>
+<pre><code>const mlib = new MusicLib()
+const album = mlib.createAlbum(name, artist, genre, year, tracklist, imagePath)
+mlib.albumPopUp("element-id", album, ["your-css-class"])</code></pre>
+      <a href="documentation.html">See every method in the documentation</a>
+    </section>
+  </main>
+</body>
 </html>
