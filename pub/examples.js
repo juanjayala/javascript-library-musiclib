@@ -158,15 +158,15 @@ const bigEnergyAlbum = mlib.createAlbum(
     "images/latto_bige.jpg"
 )
 
-const monteroAlbum = mlib.createAlbum(
-    "Montero",
-    "Lil Nas X",
-    "Pop/Rap",
-    2021,
-    ["Montero (Call Me by Your Name)", "Dead Right Now", "Industry Baby", "Thats What I Want", "The Art of Realization",
-    "Scoop", "One of Me", "Lost in the Citadel", "Dolla Sign Slime", "Tales of Dominica", 
-    "Sun Goes Down", "Void", "Dont Want It", "Life After Salem", "Am I Dreaming"],
-    "images/lnx_montero.jpg"
+const dirtyCompAlbum = mlib.createAlbum(
+    "Dirty Computer",
+    "Janelle Monae",
+    "Funk/Hip Hop",
+    2018,
+    ["Dirty Computer", "Crazy, Classic, Life", "Take a Byte", "Jane's Dream", "Screwed",
+    "Django Jane", "Pynk", "Make Me Feel", "I Got the Juice", "I Like That",
+    "Don't Judge Me", "Stevie's Dream", "So Afraid", "Americans"],
+    "images/jm_dirtycomp.jpg"
 )
 
 const futurenAlbum = mlib.createAlbum(
@@ -180,33 +180,80 @@ const futurenAlbum = mlib.createAlbum(
     "images/dua_futuren.jpg"
 )
 
-const borntodieAlbum = mlib.createAlbum(
-    "Born To Die",
-    "Lana Del Rey",
-    "Alternative Pop",
-    2012,
-    ["Born to Die", "Off to the Races", "Blue Jeans", "Video Games", "Diet Mountain Dew",
-    "National Anthem", "Dark Paradise", "Radio", "Carmen", "Million Dollar Man",
-    "Summertime Sadness", "This Is What Makes Us Girls"],
-    "images/lana_btd.jpg"
+const heavorlasvegAlbum = mlib.createAlbum(
+    "Heaven or Las Vegas",
+    "Cocteau Twins",
+    "Dream Pop",
+    1990,
+    [
+        "Cherry-Coloured Funk",
+        "Pitch the Baby",
+        "Iceblink Luck",
+        "Fifty-Fifty Clown",
+        "Heaven or Las Vegas",
+        "I Wear Your Ring",
+        "Fotzepolitic",
+        "Wolf in the Breast",
+        "Road, River and Rail",
+        "Frou-Frou Foxes in Midsummer Fires"
+    ],
+    "images/cocteaut_holv.jpg"
 )
 
-const dirtyCompAlbum = mlib.createAlbum(
-    "Dirty Computer",
-    "Janelle Monae",
-    "Funk/Hip Hop",
-    2018,
-    ["Dirty Computer", "Crazy, Classic, Life", "Take a Byte", "Jane's Dream", "Screwed",
-    "Django Jane", "Pynk", "Make Me Feel", "I Got the Juice", "I Like That",
-    "Don't Judge Me", "Stevie's Dream", "So Afraid", "Americans"],
-    "images/jm_dirtycomp.jpg"
+const okcompAlbum = mlib.createAlbum(
+    "OK Computer",
+    "Radiohead",
+    "Alt Rock",
+    1997,
+    [
+        "Airbag",
+        "Paranoid Android",
+        "Subterranean Homesick Alien",
+        "Exit Music (For a Film)",
+        "Let Down",
+        "Karma Police",
+        "Fitter Happier",
+        "Electioneering",
+        "Climbing Up the Walls",
+        "No Surprises",
+        "Lucky",
+        "The Tourist"
+    ],
+    "images/radiohead_okcomp.jpg"
+)
+
+const tpabAlbum = mlib.createAlbum(
+    "To Pimp a Butterfly",
+    "Kendrick Lamar",
+    "Hip Hop",
+    2015,
+    [
+        "Wesley's Theory",
+        "For Free? (Interlude)",
+        "King Kunta",
+        "Institutionalized",
+        "These Walls",
+        "u",
+        "Alright",
+        "For Sale? (Interlude)",
+        "Momma",
+        "Hood Politics",
+        "How Much a Dollar Cost",
+        "Complexion (A Zulu Love)",
+        "The Blacker the Berry",
+        "You Ain't Gotta Lie (Momma Said)",
+        "i",
+        "Mortal Man"
+    ],
+    "images/kl_tpab.jpg"
 )
 
 // album pop up - staff picks
-mlib.albumPopUp("future-nostalgia", futurenAlbum, ["staff-picks-img"])
-mlib.albumPopUp("silk-sonic", aewsilksonicAlbum, ["staff-picks-img"])
-mlib.albumPopUp("born-to-die", borntodieAlbum, ["staff-picks-img"])
 mlib.albumPopUp("dirty-computer", dirtyCompAlbum, ["staff-picks-img"])
+mlib.albumPopUp("ok-computer", okcompAlbum, ["staff-picks-img"])
+mlib.albumPopUp("future-nostalgia", futurenAlbum, ["staff-picks-img"])
+mlib.albumPopUp("to-p-a-butterfly", tpabAlbum, ["staff-picks-img"])
+mlib.albumPopUp("heav-or-lasv", heavorlasvegAlbum, ["staff-picks-img"])
 
 // current hits playlist - song objs
 const asitwasSong = mlib.createSong("As It Was", asitwasAlbum, "2:47")
@@ -220,9 +267,6 @@ const needtoknowSong = mlib.createSong("Need To Know", planetherAlbum, "3:11")
 const kissmemoreSong = mlib.createSong("Kiss Me More", planetherAlbum, "3:29")
 
 const happierteSong = mlib.createSong("Happier Than Ever", happierteAlbum, "4:58")
-
-const industrybbSong = mlib.createSong("Industry Baby", monteroAlbum, "3:32")
-const thatswiwSong = mlib.createSong("Thats What I Want", monteroAlbum, "2:24")
 
 const good4uSong = mlib.createSong("good 4 u", sourAlbum, "2:58")
 const traitorSong = mlib.createSong("traitor", sourAlbum, "3:49")
@@ -238,7 +282,7 @@ mlib.makeInfoBox(fkatwigsInfoBox)
 mlib.makeInfoBox(theweekndInfoBox)
 
 // drag/drop - rank your favourite 2021 albums
-const albumsArr = [happierteAlbum, jubileeAlbum, solarpAlbum, monteroAlbum,
+const albumsArr = [happierteAlbum, jubileeAlbum, solarpAlbum,
      planetherAlbum, stilloiAlbum,  slingAlbum,  bluebAlbum, callmiyglAlbum]
 
 mlib.insertDraggingBox("draggingBox", "Rank your favourite 2021 albums", albumsArr, "aquamarine")

@@ -308,43 +308,7 @@
         },
     
         albumPopUp: function(selector, album, img_classes){
-            const albumContainer = document.getElementById(selector)
-    
-            // get values from js object
-            const currImg = document.createElement('img')
-            currImg.src = album.image_path
-    
-            for (let i = 0; i < img_classes.length; i++){
-                currImg.classList.add(img_classes[i])
-            }
-    
-            // pop up span
-            const popUpSpan = document.createElement("SPAN")
-            popUpSpan.className = "popUp"
-            popUpSpan.appendChild(currImg)
-    
-            // album info pop box
-            const albumInfoBox = document.createElement('div')
-            albumInfoBox.className = "albumInfoBox"
-            popUpSpan.appendChild(albumInfoBox)
-    
-            // add info to album info
-            let albumInfo =
-            `<b>Name:</b> ${album.name}<br>
-            <b>Artist:</b> ${album.artist}<br>
-            <b>Genre:</b> ${album.genre}<br>
-            <b>Year:</b> ${album.year}<br>`
-    
-            let tracklist = `<b>Tracklist:</b><br>`
-            for (let i = 0; i < album.tracklist.length; i++){
-                tracklist += `${i+1}. ${album.tracklist[i]} <br>`
-            }
-    
-            albumInfo += tracklist 
-    
-            albumInfoBox.innerHTML = albumInfo
-    
-            albumContainer.appendChild(popUpSpan)
+            document.getElementById(selector).appendChild(_albumPopUp(album, img_classes))
         },
     
         createAlbum: function(name, artist, genre, year, tracklist, image_path) {
