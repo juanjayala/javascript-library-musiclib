@@ -8,11 +8,13 @@ I created a music blog webpage using the MusicLib library. It features all the m
 
 ### - makeInfoxBox
 When hovering over the artists' names, an info box pops up with a mini bio of the artist. 
-![image](https://user-images.githubusercontent.com/60584205/209578097-1f0421fd-79cc-43ba-bcda-7f8bef1c15cc.png)
+<img width="1010" height="183" alt="image" src="https://github.com/user-attachments/assets/87032b55-1cb0-44a3-9c2d-ebc3bae9c253" />
+
 
 ### - albumPopUp
 When hovering over the album images, a pop up box shows up with all the album information.
-![image](https://user-images.githubusercontent.com/60584205/209578862-a2a51fe5-9c3a-47d3-b3fa-2037b17ba2da.png)
+<img width="645" height="548" alt="image" src="https://github.com/user-attachments/assets/9064a32a-1106-4534-b4b1-426499695dbb" />
+
 
 ### - insertDraggingBox
 Images inside this box can be dragged around. In the music blog, this was used to rank the different albums (which each have an albumPopUp added).
